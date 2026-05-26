@@ -55,11 +55,23 @@ klotski-assembly/
 
 ## 🔨 Build & Run
 
-### Requirements
-- [RGBDS](https://rgbds.gbdev.io/) (Rednex Game Boy Development System)
-- Any Game Boy emulator (BGB, SameBoy, mGBA)
+This project was developed using **GBASM**, the Game Boy assembler used in the Digital Systems lab. Alternative: RGBDS.
 
-### Build
+### Option 1: GBASM (Recommended — matches lab environment)
+
+```bash
+# Assemble
+gbasm -o klotski.o main.asm
+
+# Link
+gblink -o klotski.gb klotski.o
+
+# Fix header
+gbfix klotski.gb
+```
+
+### Option 2: RGBDS
+
 ```bash
 rgbasm -o klotski.o main.asm
 rgblink -o klotski.gb klotski.o
@@ -68,10 +80,16 @@ rgbfix -v -p 0 klotski.gb
 
 ### Run
 ```bash
+# Any Game Boy emulator works
 bgb klotski.gb
 # or
 sameboy klotski.gb
+# or
+mgba klotski.gb
 ```
+
+### Prerequisites
+- `hardware.inc` — Game Boy hardware register definitions (included in repo via `data.inc` references; the full `hardware.inc` is available from the [gbdev community](https://gbdev.io/))
 
 ---
 
