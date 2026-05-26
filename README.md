@@ -105,6 +105,5 @@ mgba klotski.gb
 
 ## Author
 
-**Tiger (Qingming Li)**  
-Digital Systems Capstone  
-Coventry University → UCL Data Science & Machine Learning MSc (2026)
+**Tiger**  
+- Completion Date: 2025
